@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Services Portal | Cybersecurity Training</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#17243a;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0}
+.training{background:#fff4d6;color:#674900;border-bottom:1px solid #ead69a;padding:9px 16px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.2px}
+.top{background:#12376a;color:#fff;padding:18px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;gap:13px}
+.mark{width:42px;height:42px;border:1px solid #ffffff66;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.brand strong{display:block;font-size:16px;letter-spacing:.3px}.brand span{font-size:11px;color:#d5e2f5}
+nav{background:#fff;border-bottom:1px solid #e0e6ef;padding:12px max(20px,calc((100% - 1080px)/2));display:flex;gap:22px;flex-wrap:wrap;color:#4d5d74;font-size:13px}
+main{max-width:1080px;margin:34px auto;padding:0 20px}
+.crumb{font-size:12px;color:#748198;margin-bottom:14px}
+h1{font-size:27px;margin:0 0 8px;color:#172e50}.intro{color:#66758c;font-size:14px;margin:0 0 24px;line-height:1.5}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+.card{background:#fff;border:1px solid #e1e7f0;border-radius:13px;padding:24px;box-shadow:0 5px 18px #243b5b0a}
+.card h2{font-size:17px;margin:0 0 8px;color:#203858}.muted{color:#718097;font-size:13px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;margin:17px 0 7px}
+input{width:100%;padding:13px;border:1px solid #cbd5e2;border-radius:7px;font-size:14px;background:#fff}
+input:focus{outline:3px solid #e1ebfa;border-color:#5579aa}
+button{margin-top:20px;width:100%;padding:13px;background:#17477f;color:#fff;border:0;border-radius:7px;font-weight:700;font-size:14px;cursor:pointer}
+button:hover{background:#103862}
+.help{font-size:12px;color:#687991;margin-top:14px;line-height:1.5}
+.info{background:#f7f9fc;border:1px solid #e6ebf2;border-radius:9px;padding:16px;margin-top:14px}
+.info strong{display:block;font-size:13px;margin-bottom:6px;color:#344966}
+.info p{font-size:12px;color:#6d7c91;line-height:1.5;margin:0}
+.result{display:none}.result h2{color:#176b43}
+ul{padding-left:20px;color:#56677e;font-size:13px;line-height:1.7}
+footer{text-align:center;color:#7b8798;font-size:11px;padding:28px 16px}
+@media(max-width:720px){main{margin:24px auto}.layout{grid-template-columns:1fr}.top{padding:15px 20px}nav{gap:14px}}
+</style>
+</head>
+<body>
+<div class="training">CYBERSECURITY CLASSROOM SIMULATION · Fictional student portal · Not an official university service · Use invented details only</div>
+<header class="top">
+  <div class="mark" aria-hidden="true">✦</div>
+  <div class="brand"><strong>STUDENT SERVICES PORTAL</strong><span>University-style learning environment</span></div>
+</header>
+<nav aria-label="Main navigation"><span>Home</span><span>Student Services</span><span>Academic Records</span><span>Announcements</span><span>Help & Support</span></nav>
+<main>
+  <div class="crumb">Home&nbsp; / &nbsp;Student Services&nbsp; / &nbsp;Portal Access</div>
+  <h1>Welcome to Student Services</h1>
+  <p class="intro">Access student information and campus services from one place. This classroom exercise demonstrates how familiar portal designs can be imitated.</p>
+  <div class="layout">
+    <section class="card" id="login">
+      <h2>Portal sign in</h2>
+      <p class="muted">Enter invented details to continue with this training exercise.</p>
+      <form id="form">
+        <label for="student">Student number</label>
+        <input id="student" autocomplete="off" placeholder="Enter a sample student number">
+        <label for="pass">Password</label>
+        <input id="pass" type="password" autocomplete="off" placeholder="Use an invented password only">
+        <button type="submit">Continue to portal</button>
+      </form>
+      <p class="help">Training exercise: information entered here is not read, saved, or transmitted.</p>
+    </section>
+    <aside class="card">
+      <h2>Student information</h2>
+      <p class="muted">Common services available through a university student portal.</p>
+      <div class="info"><strong>Academic records</strong><p>Review enrollment status and academic information.</p></div>
+      <div class="info"><strong>Announcements</strong><p>Read campus notices and important updates.</p></div>
+      <div class="info"><strong>Student support</strong><p>Find help with account access and student services.</p></div>
+    </aside>
+  </div>
+  <section class="card result" id="lesson" aria-live="polite" style="margin-top:20px">
+    <h2>Training complete: spot the warning signs</h2>
+    <p class="muted">This was a phishing-awareness simulation. No account details were collected or sent.</p>
+    <ul>
+      <li>Check the exact web address before signing in.</li>
+      <li>Be cautious of unexpected messages and urgent requests.</li>
+      <li>Open school services from a trusted bookmark or official website.</li>
+      <li>Never share passwords or one-time verification codes.</li>
+      <li>Ask school IT staff through a known contact method if unsure.</li>
+    </ul>
+    <button type="button" id="again">Restart exercise</button>
+  </section>
+</main>
+<footer>Educational cybersecurity exercise · Fictional portal · Not affiliated with NWSSU</footer>
+<script>
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ // Deliberately do not read, store, log, or transmit either input.
+ form.reset();
+ document.getElementById('login').style.display='none';
+ document.getElementById('lesson').style.display='block';
+});
+document.getElementById('again').addEventListener('click',()=>{
+ document.getElementById('lesson').style.display='none';
+ document.getElementById('login').style.display='block';
+});
+</script>
+</body>
+</html>
